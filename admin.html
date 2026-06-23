@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taiburyl.kz | Басқару Панелі (Admin CRM)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 260px;
+            background-color: #1e293b;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #334155;
+        }
+
+        .sidebar h2 {
+            font-size: 1.4rem;
+            color: #f97316;
+            margin-bottom: 30px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .menu-item {
+            padding: 12px 16px;
+            color: #94a3b8;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            background: transparent;
+            transition: all 0.2s;
+        }
+
+        .menu-item.active, .menu-item:hover {
+            background-color: #334155;
+            color: #fff;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: #0f172a;
+        }
+
+        .top-bar {
+            height: 70px;
+            background-color: #1e293b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .top-bar h1 {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .content-body {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .chat-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #1e293b;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: #334155;
+            padding: 20px 30px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .clear-all {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .clear-all:hover { background: #dc2626; }
+
+        .chat-list {
+            padding: 30px;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        .chat-message {
+            background: #273549;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            position: relative;
+            border-left: 5px solid #f97316;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chat-meta {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            padding-right: 80px;
+        }
+
+        .chat-meta strong {
+            color: #fff;
+            font-size: 1.05rem;
+        }
+
+        .chat-phone {
+            color: #38bdf8;
+            font-weight: 600;
+        }
+
+        .chat-text {
+            font-size: 1rem;
+            color: #e2e8f0;
+            line-height: 1.5;
+            background: #1e293b;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 5px;
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #475569;
+            color: #cbd5e1;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: background 0.2s;
+        }
+
+        .delete-btn:hover {
+            background: #ef4444;
+            color: white;
+        }
+
+        .no-messages {
+            text-align: center;
+            color: #64748b;
+            padding: 40px 0;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>TAIBURYL CRM</h2>
+        <a href="#" class="menu-item active">📥 Жаңа өтініштер</a>
+        <a href="#" class="menu-item" onclick="alert('Бұл бөлім әзірше бос')">📊 Статистика</a>
+        <a href="#" class="menu-item" onclick="alert('Баптаулар жақын арада қосылады')">⚙️ Баптаулар</a>
+    </div>
+
+    <div class="main-content">
+        <div class="top-bar">
+            <h1>Басқару панелі v1.0.2</h1>
+            <div style="font-size: 0.9rem; color: #94a3b8;">Администратор: <strong>Жеткізуші</strong></div>
+        </div>
+
+        <div class="content-body">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <span>Келген хабарламалар чаты</span>
+                    <button class="clear-all" onclick="clearAll()">Барлығын тазалау</button>
+                </div>
+                <div id="chatList" class="chat-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const chatList = document.getElementById('chatList');
+
+        function loadMessages() {
+            chatList.innerHTML = '';
+            let messages = JSON.parse(localStorage.getItem('taiburyl_orders')) || [];
+            
+            if (messages.length === 0) {
+                chatList.innerHTML = '<div class="no-messages">📭 Жаңа өтініштер жоқ. Чат бос.</div>';
+                return;
+            }
+
+            messages.forEach((msg, index) => {
+                const messageBlock = document.createElement('div');
+                messageBlock.className = 'chat-message';
+                messageBlock.innerHTML = `
+                    <div class="chat-meta">
+                        <div><strong>${msg.name}</strong> &bull; <span class="chat-phone">${msg.phone}</span></div>
+                        <div>Уақыты: ${msg.date}</div>
+                    </div>
+                    <div class="chat-text">${msg.message}</div>
+                    <button class="delete-btn" onclick="deleteMessage(${index})">Өшіру</button>
+                `;
+                chatList.appendChild(messageBlock);
+            });
+            chatList.scrollTop = chatList.scrollHeight;
+        }
+
+        function deleteMessage(index) {
+            let messages = JSON.parse(localStorage.getItem('taiburyl_orders')) || [];
+            messages.splice(index, 1);
+            localStorage.setItem('taiburyl_orders', JSON.stringify(messages));
+            loadMessages();
+        }
+
+        function clearAll() {
+            if (confirm('Барлық хабарламаларды өшіргіңіз келеді ме?')) {
+                localStorage.removeItem('taiburyl_orders');
+                loadMessages();
+            }
+        }
+
+        window.onload = loadMessages;
+        window.addEventListener('storage', loadMessages);
+    </script>
+
+</body>
+</html>
